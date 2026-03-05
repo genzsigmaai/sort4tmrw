@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SORT4TMRW | Sort Today. Save Tomorrow.</title>
+    <meta name="description"
+        content="A student-friendly waste segregation competition for Grade 8 students in India. Learn to sort and save the planet!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo-link">
+                <img src="final-logo.png" alt="SORT4TMRW" class="final-logo-img">
+            </a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Learn</a></li>
+                <li><a href="#game">Play & Win</a></li>
+                <li><a href="#scoreboard">Leaderboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Sort Smart. <br><span>Protect Our Future.</span></h1>
+                    <p>Waste management in India starts with us. Join the movement to keep our cities clean and our
+                        planet green. Every piece of waste sorted is a step towards a better tomorrow.</p>
+                    <div class="cta-buttons">
+                        <a href="#about" class="btn btn-secondary">Learn the Basics</a>
+                        <a href="#game" class="btn btn-primary">Play the Sorting Game</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="hero-bins.png" alt="Waste Segregation Bins" class="hero-illustration">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Waste Segregation</h2>
+                    <p>In India, we follow the 3-bin system under the Swachh Bharat Mission. Here's how to sort like a
+                        pro!</p>
+                </div>
+                <div class="info-cards">
+                    <div class="card wet">
+                        <div class="card-icon">🍏</div>
+                        <h3>Wet Waste</h3>
+                        <p>Kitchen waste, leftovers, fruit peels, and garden waste. This turns into compost!</p>
+                    </div>
+                    <div class="card dry">
+                        <div class="card-icon">📄</div>
+                        <h3>Dry Waste</h3>
+                        <p>Paper, plastic, glass, and metal. These can be recycled into new things!</p>
+                    </div>
+                    <div class="card ewaste">
+                        <div class="card-icon">🔋</div>
+                        <h3>E-Waste</h3>
+                        <p>Old batteries, broken phones, and wires. These need special care!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="missions" class="mission-center">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Mission Center</h2>
+                    <p>Unlock all 5 missions to become an Eco-Legend!</p>
+                </div>
+                <div class="mission-grid">
+                    <div class="mission-card active" data-level="1">
+                        <div class="mission-icon">🍳</div>
+                        <div class="mission-info">
+                            <h3>Mission 1</h3>
+                            <p>Kitchen Cleanup</p>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div class="mission-card" data-level="2">
+                        <div class="mission-icon">✏️</div>
+                        <div class="mission-info">
+                            <h3>Mission 2</h3>
+                            <p>Classroom Cleanup</p>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div class="mission-card" data-level="3">
+                        <div class="mission-icon">📱</div>
+                        <div class="mission-info">
+                            <h3>Mission 3</h3>
+                            <p>Tech Rescue</p>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div class="mission-card" data-level="4">
+                        <div class="mission-icon">🥤</div>
+                        <div class="mission-info">
+                            <h3>Mission 4</h3>
+                            <p>Plastic Patrol</p>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div class="mission-card" data-level="5">
+                        <div class="mission-icon">🌍</div>
+                        <div class="mission-info">
+                            <h3>Mission 5</h3>
+                            <p>Mega-Sorter</p>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game" class="game-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Sorting Puzzle</h2>
+                    <p>Drag the items into the correct bins before time runs out!</p>
+                </div>
+
+                <div id="game-container" class="game-card">
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="score">0</span></div>
+                        <div class="stat">Time: <span id="timer">30</span>s</div>
+                    </div>
+
+                    <div id="item-spawner" class="item-spawner">
+                        <!-- Items will appear here -->
+                        <div id="draggable-item" class="drag-item" draggable="true">
+                            <span class="item-emoji">🍌</span>
+                            <span class="item-label">Banana Peel</span>
+                        </div>
+                    </div>
+
+                    <div class="bins-container">
+                        <div class="drop-bin wet" data-accept="wet">
+                            <div class="bin-label">Wet Waste</div>
+                        </div>
+                        <div class="drop-bin dry" data-accept="dry">
+                            <div class="bin-label">Dry Waste</div>
+                        </div>
+                        <div class="drop-bin ewaste" data-accept="e-waste">
+                            <div class="bin-label">E-Waste</div>
+                        </div>
+                    </div>
+
+                    <div id="game-overlay" class="overlay hidden">
+                        <div class="overlay-content">
+                            <h3 id="result-title">Eco Warrior!</h3>
+                            <p>You sorted <span id="final-score">0</span> items.</p>
+                            <div class="cert-form">
+                                <input type="text" id="student-name" placeholder="Enter your name for certificate">
+                                <button id="generate-cert-btn" class="btn btn-primary">Get Certificate</button>
+                            </div>
+                            <button id="restart-btn" class="btn btn-secondary">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scoreboard" class="leaderboard">
+            <div class="container">
+                <div class="section-title">
+                    <h2>SORT4TMRW Legends</h2>
+                </div>
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <span>Rank</span>
+                        <span>Name</span>
+                        <span>Score</span>
+                        <span>Badge</span>
+                    </div>
+                    <div id="leaderboard-body" class="table-body">
+                        <!-- Default Legends -->
+                        <div class="table-row">
+                            <span>#1</span>
+                            <span>Aryan Sharma</span>
+                            <span>120</span>
+                            <span>🏆</span>
+                        </div>
+                        <div class="table-row">
+                            <span>#2</span>
+                            <span>seema</span>
+                            <span>120</span>
+                            <span>🥈</span>
+                        </div>
+                        <div class="table-row">
+                            <span>#3</span>
+                            <span>Rohan Das</span>
+                            <span>110</span>
+                            <span>🥉</span>
+                        </div>
+                        <div class="table-row">
+                            <span>#4</span>
+                            <span>Priya Patel</span>
+                            <span>105</span>
+                            <span>🌱</span>
+                        </div>
+                        <div class="table-row">
+                            <span>#5</span>
+                            <span>Ankit Verma</span>
+                            <span>95</span>
+                            <span>🌱</span>
+                        </div>
+                        <div class="table-row">
+                            <span>#6</span>
+                            <span>Sneha Reddy</span>
+                            <span>90</span>
+                            <span>🌱</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="certificate-template" class="hidden">
+            <div class="certificate" id="cert-print-area">
+                <div class="cert-border">
+                    <div class="cert-content">
+                        <div class="cert-header">
+                            <img src="final-logo.png" alt="SORT4TMRW" class="final-logo-img">
+                            <h2>Certificate of Environmental Responsibility</h2>
+                        </div>
+                        <p class="awarded-to">This certificate is proudly presented to</p>
+                        <h3 id="cert-name">[Student Name]</h3>
+                        <p class="description">for successfully completing the Waste Segregation Challenge with a score
+                            of <span id="cert-score">0</span>. Your commitment to a cleaner India is inspiring!</p>
+                        <div class="cert-footer">
+                            <div class="badge">🏆</div>
+                            <div class="date" id="cert-date">March 2, 2026</div>
+                            <div class="signatures-group">
+                                <div class="signature">
+                                    <span>Dr. Vikram Malhotra</span>
+                                    <small>Competition Director</small>
+                                </div>
+                                <div class="signature">
+                                    <span>Mrs. Ananya Iyer</span>
+                                    <small>Lead Judge</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="download-cert" class="btn btn-primary">Download (Print)</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <img src="final-logo.png" alt="SORT4TMRW" class="final-logo-img">
+                    <p>“The Earth is what we all have in common.”</p>
+                </div>
+                <div class="footer-links">
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>hello@sort4tmrw.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SORT4TMRW. Keep India Clean.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
